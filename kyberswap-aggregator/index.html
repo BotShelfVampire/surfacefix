@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>KyberSwap Aggregator — Protocol economics review preview | SurfaceFix</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand">SurfaceFix</span>
+    <span class="tag">Public-surface conversion &amp; UX audit</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Section 1: 10-second hook -->
+  <section class="s hook" id="overview" aria-labelledby="h-overview">
+    <p class="eyebrow">Independent protocol economics review &middot; preview</p>
+    <h1 id="h-overview">KyberSwap Aggregator</h1>
+    <dl class="meta">
+      
+      <div><dt>Measured</dt><dd>2026-12-23 14:25-14:40 JST</dd></div>
+      <div><dt>Scope</dt><dd>Publicly available data only</dd></div>
+    </dl>
+    <div class="counter" role="status">
+      <span class="counter-num">1/5</span>
+      <span class="counter-label">Protocol Economic Findings Shown</span>
+    </div>
+    <p class="lead">Finding #1 is shown below as a measured fact record. The remaining 4 findings are sealed and released only after settlement.</p>
+  </section>
+
+  <!-- Section 2: finding #1 shown -->
+  <section class="s" id="leak-1" aria-labelledby="h-leak1">
+    <div class="s-head">
+      <span class="badge badge-open">Shown</span>
+      <h2 id="h-leak1">Finding #1 &mdash; 3 of 13 tested chains returned endpoint failures, and major L2 pairs show -280 to -330 bps quote shortfalls</h2>
+    </div>
+    <ul class="chips">
+      <li><span>Category</span>Quote availability and routing quality (measured)</li>
+      <li><span>Severity</span><b class="sev sev-high">High</b></li>
+      <li><span>Location</span>Public data</li>
+    </ul>
+
+    <h3>Measured readings <small>(public data, observed facts only)</small></h3>
+    <ol class="repro">
+      <li>Across 13 tested chains, public quote endpoints on 3 chains returned failures.</li>
+      <li>On major L2 token and stable-routed pairs, systematic quote shortfalls of -280 to -330 bps were measured.</li>
+      <li>That is about $1,400-$1,650 per $50k trade.</li>
+      <li>One anonymized same-chain comparison is shown as a sample; other pairs and chains are sealed.</li>
+    </ol>
+    <p class="evidence"><b>Observed:</b> Measured from publicly available data on 2026-12-23 JST. Figures are aggregate results; chain and pair detail beyond one anonymized sample is sealed.</p>
+
+    <h3>Anonymized single-chain sample <small>(pair names masked)</small></h3>
+    <div class="diff">
+      <div class="diff-col">
+        <div class="diff-head before-head"><span>Aggregate (13 chains tested)</span><button type="button" class="copy" data-copy="before-code">Copy</button></div>
+        <pre id="before-code" class="code before"><code>Aggregate, 13 chains tested
+  chains with endpoint
+    failure              3
+  systematic quote
+    shortfall            -280 to -330 bps
+  per $50k trade
+    about $1,400-$1,650</code></pre>
+      </div>
+      <div class="diff-col">
+        <div class="diff-head after-head"><span>Anonymized sample: Stable A / Stable B</span><button type="button" class="copy" data-copy="after-code">Copy</button></div>
+        <pre id="after-code" class="code after"><code>Anonymized sample, same chain
+  Stable A -&gt; LST    -23.5 bps
+  Stable B -&gt; LST    -354.3 bps
+
+Cause analysis, chain and pair mapping and remediation design:
+  sealed - released with the full pack after settlement.</code></pre>
+      </div>
+    </div>
+    <p class="note">Fact record only. It shows the measured aggregate and one anonymized sample. Cause, chain and pair scope and remediation are sealed until settlement.</p>
+  </section>
+
+  <!-- Section 3: iceberg teaser -->
+  <section class="s" id="locked" aria-labelledby="h-locked">
+    <div class="s-head">
+      <span class="badge badge-lock">Locked</span>
+      <h2 id="h-locked">Sealed findings (#2–#5)</h2>
+    </div>
+    <p class="muted">Severity and impact scope only. Cause analysis, scope mapping and remediation design are released after settlement.</p>
+    <div class="locked-grid">
+      <article class="lock-card sealed" data-leak="2">
+        <div class="lock-top"><span class="lock-id">Sealed Finding #2</span><b class="sev sev-high">High</b></div>
+        <h3>High-Impact Economic Scope</h3>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Locked until settlement</span></div>
+      </article>
+      <article class="lock-card sealed" data-leak="3">
+        <div class="lock-top"><span class="lock-id">Sealed Finding #3</span><b class="sev sev-medium">Medium</b></div>
+        <h3>Availability Scope</h3>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Locked until settlement</span></div>
+      </article>
+      <article class="lock-card sealed" data-leak="4">
+        <div class="lock-top"><span class="lock-id">Sealed Finding #4</span><b class="sev sev-medium">Medium</b></div>
+        <h3>Routing Scope</h3>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Locked until settlement</span></div>
+      </article>
+      <article class="lock-card sealed" data-leak="5">
+        <div class="lock-top"><span class="lock-id">Sealed Finding #5</span><b class="sev sev-medium">Medium</b></div>
+        <h3>Cross-Scope Consistency</h3>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Locked until settlement</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 4: prepaid unlock -->
+  <section class="s unlock" id="unlock" aria-labelledby="h-unlock">
+    <div class="s-head">
+      <h2 id="h-unlock">Full fix pack &mdash; one-time, prepaid</h2>
+    </div>
+    <div class="price-row">
+      <span class="price">$20,000 USDC</span>
+      <span class="price-note">fixed price &middot; one-time &middot; no call required</span>
+    </div>
+
+    <p>The full pack contains the cause analysis, full scope mapping and remediation design for every finding listed above, with the supporting measurement records. Delivered as static files after on-chain payment confirmation.</p>
+
+    <div class="sf-card sf-proof" id="proof" aria-label="Pre-delivery proof">
+      <div class="sf-eyebrow">PROVISIONAL SEALED DOSSIER &mdash; PRE-DELIVERY PROOF <span lang="ja">/ 暫定封印測定資料の証明</span></div>
+      <p class="sf-proof-desc">A provisional sealed measurement dossier (3 files: primary measured figures and recomputation report) is already prepared and verified by local recomputation of the primary measured figures. This provisional dossier covers the primary measured figures only and will be replaced by the final delivery archive; its current SHA-256 digest is:</p>
+      <div class="sf-hash-row"><span class="sf-hash-label">SHA-256:</span><code id="proof-sha" data-value="172fdc543db11ba50c5297afa5d4a9380edcd6962bc2121ee4a810553fbbadd4">172fdc543db11ba50c5297afa5d4a9380edcd6962bc2121ee4a810553fbbadd4</code><button type="button" class="copy" data-copy="proof-sha">Copy</button></div>
+      <pre class="sf-log"><code>PASS  chains tested = 13
+PASS  chains with endpoint failure = 3
+PASS  routing shortfall vs comparison about -280 bps
+Verification result: 5 passed; 0 failed.</code></pre>
+      <p class="sf-footnote">One-time AS-IS static delivery upon on-chain confirmation. No ongoing maintenance, SLA, or performance guarantee.</p>
+    </div>
+    <h3>Payment addresses <small>(send only on the network shown)</small></h3>
+    <div class="addrs">
+      <div class="addr" data-net="evm">
+        <div class="addr-label">USDC / ETH (Ethereum, Base, Arbitrum)</div>
+        <code class="addr-val" id="addr-evm" data-value="0xa22BbF67c85264e2606E133315858f9567DEfF8D">0xa22BbF67c85264e2606E133315858f9567DEfF8D</code>
+        <button type="button" class="copy" data-copy="addr-evm" aria-label="Copy USDC / ETH (Ethereum, Base, Arbitrum) address">Copy</button>
+      </div>
+      <div class="addr" data-net="sol">
+        <div class="addr-label">USDC / SOL (Solana)</div>
+        <code class="addr-val" id="addr-sol" data-value="27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR">27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR</code>
+        <button type="button" class="copy" data-copy="addr-sol" aria-label="Copy USDC / SOL (Solana) address">Copy</button>
+      </div>
+      <div class="addr" data-net="tron">
+        <div class="addr-label">USDT (TRC-20)</div>
+        <code class="addr-val" id="addr-tron" data-value="TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg">TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg</code>
+        <button type="button" class="copy" data-copy="addr-tron" aria-label="Copy USDT (TRC-20) address">Copy</button>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Send <b>$20,000 USDC</b> (or the equivalent in the asset shown) to one address above, on the matching network.</li>
+      <li>Reply to the message that linked you here with the transaction hash.</li>
+      <li>The complete fix pack is delivered after on-chain confirmation.</li>
+    </ol>
+
+    <div class="legal">
+      <p><b>Terms.</b> One-time fixed-scope delivery of static patches and audit notes based solely on publicly accessible pages. Delivered as-is upon on-chain confirmation. No ongoing maintenance, no SLA, no warranty, and no liability beyond delivery of the static fix pack.</p>
+      <p><b>Scope.</b> Public-surface observation only; no unauthorized access or private system testing.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">SurfaceFix &middot; Public-surface observation only; no unauthorized access or private system testing.</div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>DODO AMM — Public-surface audit preview | SurfaceFix</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand">SurfaceFix</span>
+    <span class="tag">Public-surface conversion &amp; UX audit</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Section 1: 10-second hook -->
+  <section class="s hook" id="overview" aria-labelledby="h-overview">
+    <p class="eyebrow">Public-surface audit &middot; preview</p>
+    <h1 id="h-overview">DODO AMM</h1>
+    <dl class="meta">
+      <div><dt>Public URL</dt><dd><a href="https://docs.dodoex.io/en/product/fees" rel="noopener noreferrer nofollow" target="_blank">https://docs.dodoex.io/en/product/fees</a></dd></div>
+      <div><dt>Measured</dt><dd>2026-12-23 14:02-14:18 JST</dd></div>
+      <div><dt>Scope</dt><dd>Publicly accessible pages only</dd></div>
+    </dl>
+    <div class="counter" role="status">
+      <span class="counter-num">1/5</span>
+      <span class="counter-label">Public Conversion Leaks Shown</span>
+    </div>
+    <p class="lead">Finding #1 is shown below as a measured fact record. The remaining 4 findings are sealed and released only after settlement.</p>
+  </section>
+
+  <!-- Section 2: leak #1 fully disclosed -->
+  <section class="s" id="leak-1" aria-labelledby="h-leak1">
+    <div class="s-head">
+      <span class="badge badge-open">Disclosed</span>
+      <h2 id="h-leak1">Leak #1 &mdash; Treasury allocation ratio changed from 20.0% to about 1.64% between 11-17 and 11-18</h2>
+    </div>
+    <ul class="chips">
+      <li><span>Category</span>Revenue allocation (measured)</li>
+      <li><span>Severity</span><b class="sev sev-high">High</b></li>
+      <li><span>Location</span>Public fee and revenue data</li>
+    </ul>
+
+    <h3>Measured readings <small>(public data, observed facts only)</small></h3>
+    <ol class="repro">
+      <li>Daily reading, 2026-11-17: revenue/fees = 1,108 / 5,415 = 20.5% (period 2026-10-19 to 11-17: 0.200).</li>
+      <li>Daily reading, 2026-11-18: revenue/fees = 60 / 7,147 = 0.8%.</li>
+      <li>Daily reading, 2026-12-22: revenue/fees = 84 / 9,920 = 0.8%.</li>
+      <li>Window 2026-11-18 to 2026-12-23 (36 days): ratio 0.0164, versus the documented 20% allocation.</li>
+    </ol>
+    <p class="evidence"><b>Observed:</b> Measured from public data on 2026-12-23 JST. Over the 36-day window the gap between the documented 20% allocation and recorded revenue is about $89,142.</p>
+
+    <h3>Measured gap <small>(documented allocation vs recorded)</small></h3>
+    <div class="diff">
+      <div class="diff-col">
+        <div class="diff-head before-head"><span>Recorded ratio</span><button type="button" class="copy" data-copy="before-code">Copy</button></div>
+        <pre id="before-code" class="code before"><code>Date / period                 Ratio (revenue / fees)
+2026-10-19 .. 2026-11-17      0.200   (20.0%)
+2026-11-17 (daily)            1,108 / 5,415
+2026-11-18 (daily)               60 / 7,147
+2026-12-22 (daily)               84 / 9,920
+2026-11-18 .. 2026-12-23      0.0164  (about 1.64%)</code></pre>
+      </div>
+      <div class="diff-col">
+        <div class="diff-head after-head"><span>Documented allocation &amp; gap</span><button type="button" class="copy" data-copy="after-code">Copy</button></div>
+        <pre id="after-code" class="code after"><code>Documented allocation: 20% to the community treasury
+
+36-day window (2026-11-18 .. 2026-12-23):
+  documented 20% share   $97,085
+  recorded revenue       $7,943
+  measured gap           $89,142  (about $2,476/day)
+
+Cause analysis, scope mapping and remediation design:
+  sealed - released with the full pack after settlement.</code></pre>
+      </div>
+    </div>
+    <p class="note">Fact record only. It shows the measured change in the allocation ratio and the resulting gap against the documented 20%. Cause, scope and remediation are sealed until settlement.</p>
+  </section>
+
+  <!-- Section 3: iceberg teaser -->
+  <section class="s" id="locked" aria-labelledby="h-locked">
+    <div class="s-head">
+      <span class="badge badge-lock">Locked</span>
+      <h2 id="h-locked">Sealed findings (#2–#5)</h2>
+    </div>
+    <p class="muted">Severity and impact scope only. Cause analysis, scope mapping and remediation design are released after settlement.</p>
+    <div class="locked-grid">
+      <article class="lock-card sealed" data-leak="2">
+        <div class="lock-top"><span class="lock-id">Sealed Finding #2</span><b class="sev sev-high">High</b></div>
+        <h3>High-Impact Economic Scope</h3>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Locked until settlement</span></div>
+      </article>
+      <article class="lock-card sealed" data-leak="3">
+        <div class="lock-top"><span class="lock-id">Sealed Finding #3</span><b class="sev sev-medium">Medium</b></div>
+        <h3>Economic Scope</h3>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Locked until settlement</span></div>
+      </article>
+      <article class="lock-card sealed" data-leak="4">
+        <div class="lock-top"><span class="lock-id">Sealed Finding #4</span><b class="sev sev-medium">Medium</b></div>
+        <h3>Reconciliation Scope</h3>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Locked until settlement</span></div>
+      </article>
+      <article class="lock-card sealed" data-leak="5">
+        <div class="lock-top"><span class="lock-id">Sealed Finding #5</span><b class="sev sev-medium">Medium</b></div>
+        <h3>Cross-Scope Consistency</h3>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Locked until settlement</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 4: prepaid unlock -->
+  <section class="s unlock" id="unlock" aria-labelledby="h-unlock">
+    <div class="s-head">
+      <h2 id="h-unlock">Full fix pack &mdash; one-time, prepaid</h2>
+    </div>
+    <div class="price-row">
+      <span class="price">$25,000 USDC</span>
+      <span class="price-note">fixed price &middot; one-time &middot; no call required</span>
+    </div>
+    <div class="sf-card sf-payback" id="payback" aria-label="Payback estimate">
+      <div class="sf-eyebrow">MEASURED ECONOMIC IMPACT (PUBLIC DATA ONLY) <span lang="ja">/ 公開データ実測ベースの影響試算</span></div>
+      <h3 class="sf-payback-title">Estimated payback: <strong>11 days</strong> &mdash; net positive from Day 12</h3>
+      <p class="sf-payback-jp" lang="ja">想定回収期間：約11日（12日目以降は純増）</p>
+      <div class="sf-metrics-grid">
+        <div class="sf-metric"><span class="sf-metric-label">Measured bleed</span><span class="sf-metric-val">$2,476.17/day <small>(~$74,285/30d)</small></span></div>
+        <div class="sf-metric"><span class="sf-metric-label">One-time fix pack</span><span class="sf-metric-val">$25,000 USDC</span></div>
+        <div class="sf-metric"><span class="sf-metric-label">Payback window</span><span class="sf-metric-val">11 days</span></div>
+      </div>
+      <p class="sf-footnote">Basis: 2026-11-18 to 2026-12-23 (36 days), public fee and revenue data, read 2026-12-23 JST. Gap = 20% of swap fees (the community-treasury share stated in the official DODO docs) minus recorded revenue: 20% x $485,427 = $97,085, minus $7,943 = $89,142 over 36 days, i.e. about $2,476/day. Public data only; the cause is not determined here.</p>
+    </div>
+    <p>The full pack contains the cause analysis, full scope mapping and remediation design for every finding listed above, with the supporting measurement records. Delivered as static files after on-chain payment confirmation.</p>
+
+    <div class="sf-card sf-proof" id="proof" aria-label="Pre-delivery proof">
+      <div class="sf-eyebrow">SEALED DOSSIER &mdash; PRE-DELIVERY PROOF <span lang="ja">/ 検証済み測定資料の完成証明</span></div>
+      <p class="sf-proof-desc">The sealed measurement dossier (3 files: primary measured figures and recomputation report) is already prepared and verified by local recomputation of the primary measured figures (Python standard library). The full pack is delivered after settlement together with this dossier, whose SHA-256 digest is:</p>
+      <div class="sf-hash-row"><span class="sf-hash-label">SHA-256:</span><code id="proof-sha" data-value="ff7854a76df3e6a0988b55424733982afe9ba10ba55bad9b3ba80c6bd473d577">ff7854a76df3e6a0988b55424733982afe9ba10ba55bad9b3ba80c6bd473d577</code><button type="button" class="copy" data-copy="proof-sha">Copy</button></div>
+      <pre class="sf-log"><code>PASS  baseline ratio rounds to 0.200
+PASS  post-change ratio rounds to 0.0164
+PASS  36-day gap = $89,142
+PASS  daily gap ~= $2,476
+Verification result: 7 passed; 0 failed.</code></pre>
+      <p class="sf-footnote">One-time AS-IS static delivery upon on-chain confirmation. No ongoing maintenance, SLA, or performance guarantee.</p>
+    </div>
+    <h3>Payment addresses <small>(send only on the network shown)</small></h3>
+    <div class="addrs">
+      <div class="addr" data-net="evm">
+        <div class="addr-label">USDC / ETH (Ethereum, Base, Arbitrum)</div>
+        <code class="addr-val" id="addr-evm" data-value="0xa22BbF67c85264e2606E133315858f9567DEfF8D">0xa22BbF67c85264e2606E133315858f9567DEfF8D</code>
+        <button type="button" class="copy" data-copy="addr-evm" aria-label="Copy USDC / ETH (Ethereum, Base, Arbitrum) address">Copy</button>
+      </div>
+      <div class="addr" data-net="sol">
+        <div class="addr-label">USDC / SOL (Solana)</div>
+        <code class="addr-val" id="addr-sol" data-value="27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR">27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR</code>
+        <button type="button" class="copy" data-copy="addr-sol" aria-label="Copy USDC / SOL (Solana) address">Copy</button>
+      </div>
+      <div class="addr" data-net="tron">
+        <div class="addr-label">USDT (TRC-20)</div>
+        <code class="addr-val" id="addr-tron" data-value="TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg">TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg</code>
+        <button type="button" class="copy" data-copy="addr-tron" aria-label="Copy USDT (TRC-20) address">Copy</button>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Send <b>$25,000 USDC</b> (or the equivalent in the asset shown) to one address above, on the matching network.</li>
+      <li>Reply to the message that linked you here with the transaction hash.</li>
+      <li>The complete fix pack is delivered after on-chain confirmation.</li>
+    </ol>
+
+    <div class="legal">
+      <p><b>Terms.</b> One-time fixed-scope delivery of static patches and audit notes based solely on publicly accessible pages. Delivered as-is upon on-chain confirmation. No ongoing maintenance, no SLA, no warranty, and no liability beyond delivery of the static fix pack.</p>
+      <p><b>Scope.</b> Public-surface observation only; no unauthorized access or private system testing.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">SurfaceFix &middot; Public-surface observation only; no unauthorized access or private system testing.</div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

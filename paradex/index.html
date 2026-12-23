@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Paradex — Public-surface audit preview | SurfaceFix</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand">SurfaceFix</span>
+    <span class="tag">Public-surface conversion &amp; UX audit</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Section 1: 10-second hook -->
+  <section class="s hook" id="overview" aria-labelledby="h-overview">
+    <p class="eyebrow">Public-surface audit &middot; preview</p>
+    <h1 id="h-overview">Paradex</h1>
+    <dl class="meta">
+      <div><dt>Public URL</dt><dd><a href="https://www.paradex.trade/" rel="noopener noreferrer nofollow" target="_blank">https://www.paradex.trade/</a></dd></div>
+      <div><dt>Measured</dt><dd>2026-12-23 14:09 JST</dd></div>
+      <div><dt>Scope</dt><dd>Publicly accessible pages only</dd></div>
+    </dl>
+    <div class="counter" role="status">
+      <span class="counter-num">1/4</span>
+      <span class="counter-label">Public Conversion Leaks Shown</span>
+    </div>
+    <p class="lead">Leak #1 is shown in full below, with a ready-to-paste fix. The remaining 3 are summarised by category and severity only.</p>
+  </section>
+
+  <!-- Section 2: leak #1 fully disclosed -->
+  <section class="s" id="leak-1" aria-labelledby="h-leak1">
+    <div class="s-head">
+      <span class="badge badge-open">Disclosed</span>
+      <h2 id="h-leak1">Leak #1 &mdash; robots.txt blocks AI-search crawlers while llms.txt is published for them</h2>
+    </div>
+    <ul class="chips">
+      <li><span>Category</span>AI search / robots.txt</li>
+      <li><span>Severity</span><b class="sev sev-high">High</b></li>
+      <li><span>Location</span>https://www.paradex.trade/robots.txt</li>
+    </ul>
+
+    <h3>How to reproduce <small>(public URL, observed facts only)</small></h3>
+    <ol class="repro">
+      <li>Open https://www.paradex.trade/robots.txt (HTTP 200, text/plain).</li>
+      <li>GPTBot, ClaudeBot and PerplexityBot are listed in one group that ends with Disallow: /.</li>
+      <li>Open https://www.paradex.trade/llms.txt (HTTP 200): a curated llms.txt written for AI search and AI agents.</li>
+      <li>Result: the site publishes guidance for AI crawlers and blocks those same crawlers in robots.txt.</li>
+    </ol>
+    <p class="evidence"><b>Observed:</b> Saved public robots.txt (2026-12-23 14:09 JST) groups GPTBot, ClaudeBot, CCBot, Bytespider, Amazonbot, meta-externalagent, PerplexityBot, AhrefsBot, SemrushBot, MJ12bot, DotBot and PetalBot under a single Disallow: /.</p>
+
+    <h3>Fix patch <small>(Before &rarr; After, copy-paste ready)</small></h3>
+    <div class="diff">
+      <div class="diff-col">
+        <div class="diff-head before-head"><span>Before</span><button type="button" class="copy" data-copy="before-code">Copy</button></div>
+        <pre id="before-code" class="code before"><code>User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: PerplexityBot
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: PetalBot
+Disallow: /
+
+Sitemap: https://www.paradex.trade/sitemap.xml</code></pre>
+      </div>
+      <div class="diff-col">
+        <div class="diff-head after-head"><span>After</span><button type="button" class="copy" data-copy="after-code">Copy</button></div>
+        <pre id="after-code" class="code after"><code>User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: PetalBot
+Disallow: /
+
+Sitemap: https://www.paradex.trade/sitemap.xml</code></pre>
+      </div>
+    </div>
+    <p class="note">Splits the group so the AI crawlers (GPTBot, ClaudeBot, CCBot, Bytespider, Amazonbot, meta-externalagent, PerplexityBot) get Allow: /, while the SEO-tool crawlers (AhrefsBot, SemrushBot, MJ12bot, DotBot, PetalBot) stay disallowed. If blocking any AI crawler is intentional, drop that User-agent line from the Allow group. Verify: curl -s https://www.paradex.trade/robots.txt</p>
+  </section>
+
+  <!-- Section 3: iceberg teaser -->
+  <section class="s" id="locked" aria-labelledby="h-locked">
+    <div class="s-head">
+      <span class="badge badge-lock">Locked</span>
+      <h2 id="h-locked">Remaining leaks (#2–#4)</h2>
+    </div>
+    <p class="muted">Category, severity and affected area only. Root cause, evidence and the exact fix are included in the full fix pack.</p>
+    <div class="locked-grid">
+      <article class="lock-card" data-leak="2">
+        <div class="lock-top"><span class="lock-id">Leak #2</span><b class="sev sev-high">High</b></div>
+        <h3>AI search / llms.txt links</h3>
+        <p class="lock-loc">https://www.paradex.trade/llms.txt</p>
+        <p class="blur" aria-hidden="true">Two docs links are written as relative paths ([/docs], [/docs/getting-started/what-is-paradex]) and resolve on www.paradex.trade to HTTP 404.</p>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Details &amp; fix locked &mdash; included in full fix pack</span></div>
+      </article>
+      <article class="lock-card" data-leak="3">
+        <div class="lock-top"><span class="lock-id">Leak #3</span><b class="sev sev-medium">Medium</b></div>
+        <h3>Content freshness</h3>
+        <p class="lock-loc">https://www.paradex.trade/llms.txt</p>
+        <p class="blur" aria-hidden="true">llms.txt still describes the old positioning (Starknet perpetual DEX, ~$81M TVL) while the homepage title is &quot;Paradex - 24/7 Options on Everything&quot;.</p>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Details &amp; fix locked &mdash; included in full fix pack</span></div>
+      </article>
+      <article class="lock-card" data-leak="4">
+        <div class="lock-top"><span class="lock-id">Leak #4</span><b class="sev sev-low">Low</b></div>
+        <h3>Structured data</h3>
+        <p class="lock-loc">Homepage &lt;head&gt;</p>
+        <p class="blur" aria-hidden="true">No application/ld+json structured data and no hreflang annotations.</p>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Details &amp; fix locked &mdash; included in full fix pack</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 4: prepaid unlock -->
+  <section class="s unlock" id="unlock" aria-labelledby="h-unlock">
+    <div class="s-head">
+      <h2 id="h-unlock">Full fix pack &mdash; one-time, prepaid</h2>
+    </div>
+    <div class="price-row">
+      <span class="price">$4,000 USDC</span>
+      <span class="price-note">fixed price &middot; one-time &middot; no call required</span>
+    </div>
+
+    <p>The full fix pack contains, for every leak listed above: reproduction steps, evidence from the public page, and the exact Before/After patch with a short verification note. Delivered as static files after on-chain payment confirmation.</p>
+
+
+    <h3>Payment addresses <small>(send only on the network shown)</small></h3>
+    <div class="addrs">
+      <div class="addr" data-net="evm">
+        <div class="addr-label">USDC / ETH (Ethereum, Base, Arbitrum)</div>
+        <code class="addr-val" id="addr-evm" data-value="0xa22BbF67c85264e2606E133315858f9567DEfF8D">0xa22BbF67c85264e2606E133315858f9567DEfF8D</code>
+        <button type="button" class="copy" data-copy="addr-evm" aria-label="Copy USDC / ETH (Ethereum, Base, Arbitrum) address">Copy</button>
+      </div>
+      <div class="addr" data-net="sol">
+        <div class="addr-label">USDC / SOL (Solana)</div>
+        <code class="addr-val" id="addr-sol" data-value="27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR">27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR</code>
+        <button type="button" class="copy" data-copy="addr-sol" aria-label="Copy USDC / SOL (Solana) address">Copy</button>
+      </div>
+      <div class="addr" data-net="tron">
+        <div class="addr-label">USDT (TRC-20)</div>
+        <code class="addr-val" id="addr-tron" data-value="TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg">TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg</code>
+        <button type="button" class="copy" data-copy="addr-tron" aria-label="Copy USDT (TRC-20) address">Copy</button>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Send <b>$4,000 USDC</b> (or the equivalent in the asset shown) to one address above, on the matching network.</li>
+      <li>Reply to the message that linked you here with the transaction hash.</li>
+      <li>The complete fix pack is delivered after on-chain confirmation.</li>
+    </ol>
+
+    <div class="legal">
+      <p><b>Terms.</b> One-time fixed-scope delivery of static patches and audit notes based solely on publicly accessible pages. Delivered as-is upon on-chain confirmation. No ongoing maintenance, no SLA, no warranty, and no liability beyond delivery of the static fix pack.</p>
+      <p><b>Scope.</b> Public-surface observation only; no unauthorized access or private system testing.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">SurfaceFix &middot; Public-surface observation only; no unauthorized access or private system testing.</div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

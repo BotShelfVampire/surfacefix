@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Rabby Wallet — Public-surface audit preview | SurfaceFix</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand">SurfaceFix</span>
+    <span class="tag">Public-surface conversion &amp; UX audit</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Section 1: 10-second hook -->
+  <section class="s hook" id="overview" aria-labelledby="h-overview">
+    <p class="eyebrow">Public-surface audit &middot; preview</p>
+    <h1 id="h-overview">Rabby Wallet</h1>
+    <dl class="meta">
+      <div><dt>Public URL</dt><dd><a href="https://rabby.io/" rel="noopener noreferrer nofollow" target="_blank">https://rabby.io/</a></dd></div>
+      <div><dt>Measured</dt><dd>2026-12-23 14:09 JST</dd></div>
+      <div><dt>Scope</dt><dd>Publicly accessible pages only</dd></div>
+    </dl>
+    <div class="counter" role="status">
+      <span class="counter-num">1/6</span>
+      <span class="counter-label">Public Conversion Leaks Shown</span>
+    </div>
+    <p class="lead">Leak #1 is shown in full below, with a ready-to-paste fix. The remaining 5 are summarised by category and severity only.</p>
+  </section>
+
+  <!-- Section 2: leak #1 fully disclosed -->
+  <section class="s" id="leak-1" aria-labelledby="h-leak1">
+    <div class="s-head">
+      <span class="badge badge-open">Disclosed</span>
+      <h2 id="h-leak1">Leak #1 &mdash; No Open Graph tags in the homepage &lt;head&gt;</h2>
+    </div>
+    <ul class="chips">
+      <li><span>Category</span>Social sharing / Open Graph</li>
+      <li><span>Severity</span><b class="sev sev-high">High</b></li>
+      <li><span>Location</span>https://rabby.io/ &lt;head&gt;</li>
+    </ul>
+
+    <h3>How to reproduce <small>(public URL, observed facts only)</small></h3>
+    <ol class="repro">
+      <li>Fetch the public homepage source: curl -s https://rabby.io/</li>
+      <li>Inspect &lt;head&gt;: twitter:* tags are present, but og:title, og:description, og:image and og:url are absent.</li>
+      <li>No &lt;link rel=&quot;canonical&quot;&gt; and no application/ld+json block are present either.</li>
+      <li>Result: link previews on platforms that rely on Open Graph (e.g. Telegram, Discord, Slack, LinkedIn) have no OG data to read.</li>
+    </ol>
+    <p class="evidence"><b>Observed:</b> Saved public response of https://rabby.io/ (HTTP 200, 2,774 bytes, 2026-12-23 14:09 JST): &lt;head&gt; contains twitter:title, twitter:description, twitter:image, twitter:site and twitter:card=&quot;summary&quot;; zero og:* tags.</p>
+
+    <h3>Fix patch <small>(Before &rarr; After, copy-paste ready)</small></h3>
+    <div class="diff">
+      <div class="diff-col">
+        <div class="diff-head before-head"><span>Before</span><button type="button" class="copy" data-copy="before-code">Copy</button></div>
+        <pre id="before-code" class="code before"><code>    &lt;title&gt;Rabby Wallet | Your Go-to Wallet for Ethereum and EVM&lt;/title&gt;
+    &lt;meta
+      content=&quot;The game-changing wallet for Ethereum and all EVM chains&quot;
+      name=&quot;description&quot;
+    /&gt;
+    &lt;meta name=&quot;twitter:title&quot; content=&quot;Rabby&quot; /&gt;
+    &lt;meta
+      name=&quot;twitter:description&quot;
+      content=&quot;Your Go-to Wallet for Ethereum and EVM&quot;
+    /&gt;
+    &lt;meta
+      name=&quot;twitter:image&quot;
+      content=&quot;https://rabby.io/assets/logos/logo_twitter.png&quot;
+    /&gt;
+    &lt;meta name=&quot;twitter:site&quot; content=&quot;@Rabby_io&quot; /&gt;
+    &lt;meta name=&quot;twitter:card&quot; content=&quot;summary&quot; /&gt;
+    ...
+    &lt;!-- no og:* tags, no &lt;link rel=&quot;canonical&quot;&gt;, no JSON-LD --&gt;
+  &lt;/head&gt;
+
+# GET https://rabby.io/robots.txt -&gt; HTTP 404 (returns the 2,774-byte HTML app shell)</code></pre>
+      </div>
+      <div class="diff-col">
+        <div class="diff-head after-head"><span>After</span><button type="button" class="copy" data-copy="after-code">Copy</button></div>
+        <pre id="after-code" class="code after"><code>    &lt;title&gt;Rabby Wallet | Your Go-to Wallet for Ethereum and EVM&lt;/title&gt;
+    &lt;meta
+      content=&quot;The game-changing wallet for Ethereum and all EVM chains&quot;
+      name=&quot;description&quot;
+    /&gt;
+    &lt;meta name=&quot;twitter:title&quot; content=&quot;Rabby&quot; /&gt;
+    &lt;meta
+      name=&quot;twitter:description&quot;
+      content=&quot;Your Go-to Wallet for Ethereum and EVM&quot;
+    /&gt;
+    &lt;meta
+      name=&quot;twitter:image&quot;
+      content=&quot;https://rabby.io/assets/logos/logo_twitter.png&quot;
+    /&gt;
+    &lt;meta name=&quot;twitter:site&quot; content=&quot;@Rabby_io&quot; /&gt;
+    &lt;meta name=&quot;twitter:card&quot; content=&quot;summary&quot; /&gt;
+    ...
+    &lt;!-- added before &lt;/head&gt; --&gt;
+    &lt;link rel=&quot;canonical&quot; href=&quot;https://rabby.io/&quot; /&gt;
+    &lt;meta property=&quot;og:type&quot; content=&quot;website&quot; /&gt;
+    &lt;meta property=&quot;og:site_name&quot; content=&quot;Rabby Wallet&quot; /&gt;
+    &lt;meta property=&quot;og:url&quot; content=&quot;https://rabby.io/&quot; /&gt;
+    &lt;meta property=&quot;og:title&quot; content=&quot;Rabby Wallet | Your Go-to Wallet for Ethereum and EVM&quot; /&gt;
+    &lt;meta property=&quot;og:description&quot; content=&quot;The game-changing wallet for Ethereum and all EVM chains&quot; /&gt;
+    &lt;meta property=&quot;og:image&quot; content=&quot;https://rabby.io/assets/logos/logo_twitter.png&quot; /&gt;
+    &lt;meta property=&quot;og:image:width&quot; content=&quot;512&quot; /&gt;
+    &lt;meta property=&quot;og:image:height&quot; content=&quot;512&quot; /&gt;
+    &lt;meta property=&quot;og:image:alt&quot; content=&quot;Rabby Wallet&quot; /&gt;
+    &lt;script type=&quot;application/ld+json&quot;&gt;
+      {
+        &quot;@context&quot;: &quot;https://schema.org&quot;,
+        &quot;@type&quot;: &quot;SoftwareApplication&quot;,
+        &quot;name&quot;: &quot;Rabby Wallet&quot;,
+        &quot;url&quot;: &quot;https://rabby.io/&quot;,
+        &quot;description&quot;: &quot;The game-changing wallet for Ethereum and all EVM chains&quot;,
+        &quot;applicationCategory&quot;: &quot;FinanceApplication&quot;,
+        &quot;image&quot;: &quot;https://rabby.io/assets/logos/logo_twitter.png&quot;
+      }
+    &lt;/script&gt;
+  &lt;/head&gt;
+
+# New file: /robots.txt (site root). No Sitemap: line until sitemap.xml is delivered.
+# https://rabby.io/robots.txt
+# Allow all crawlers, including search and AI-search crawlers.
+
+User-agent: *
+Allow: /</code></pre>
+      </div>
+    </div>
+    <p class="note">Drop-in addition before &lt;/head&gt;. og:title, og:description and og:image reuse the page&#39;s existing &lt;title&gt;, meta description and twitter:image (https://rabby.io/assets/logos/logo_twitter.png, HTTP 200, 512x512 PNG). twitter:card is left unchanged. Verify after deploy: view-source of https://rabby.io/ and a link-preview debugger. Also place the robots.txt shown below at the site root; the Sitemap: line is intentionally omitted because https://rabby.io/sitemap.xml currently returns 404.</p>
+  </section>
+
+  <!-- Section 3: iceberg teaser -->
+  <section class="s" id="locked" aria-labelledby="h-locked">
+    <div class="s-head">
+      <span class="badge badge-lock">Locked</span>
+      <h2 id="h-locked">Remaining leaks (#2–#6)</h2>
+    </div>
+    <p class="muted">Category, severity and affected area only. Root cause, evidence and the exact fix are included in the full fix pack.</p>
+    <div class="locked-grid">
+      <article class="lock-card" data-leak="2">
+        <div class="lock-top"><span class="lock-id">Leak #2</span><b class="sev sev-high">High</b></div>
+        <h3>Search / AI-search files</h3>
+        <p class="lock-loc">/sitemap.xml, /llms.txt</p>
+        <p class="blur" aria-hidden="true">Both paths return HTTP 404 and the HTML app shell instead of the expected XML/text files.</p>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Details &amp; fix locked &mdash; included in full fix pack</span></div>
+      </article>
+      <article class="lock-card" data-leak="3">
+        <div class="lock-top"><span class="lock-id">Leak #3</span><b class="sev sev-high">High</b></div>
+        <h3>Rendering / Indexability</h3>
+        <p class="lock-loc">Homepage &lt;body&gt;</p>
+        <p class="blur" aria-hidden="true">Initial HTML is an empty client-rendered shell (&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;); 0 &lt;h1&gt; and 0 internal &lt;a&gt; links in the source.</p>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Details &amp; fix locked &mdash; included in full fix pack</span></div>
+      </article>
+      <article class="lock-card" data-leak="4">
+        <div class="lock-top"><span class="lock-id">Leak #4</span><b class="sev sev-medium">Medium</b></div>
+        <h3>Documentation metadata</h3>
+        <p class="lock-loc">https://rabby.io/docs &lt;head&gt;</p>
+        <p class="blur" aria-hidden="true">Docs run on VuePress 1.9.9 with placeholder &lt;title&gt; &quot;Debank &amp; Rabby&quot; and description &quot;Document for Rabby&quot;.</p>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Details &amp; fix locked &mdash; included in full fix pack</span></div>
+      </article>
+      <article class="lock-card" data-leak="5">
+        <div class="lock-top"><span class="lock-id">Leak #5</span><b class="sev sev-low">Low</b></div>
+        <h3>Performance</h3>
+        <p class="lock-loc">Homepage &lt;body&gt; scripts</p>
+        <p class="blur" aria-hidden="true">Legacy /js/jquery.min.js and /js/jquery.scrollTo.min.js are loaded on every page view of the React app.</p>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Details &amp; fix locked &mdash; included in full fix pack</span></div>
+      </article>
+      <article class="lock-card" data-leak="6">
+        <div class="lock-top"><span class="lock-id">Leak #6</span><b class="sev sev-low">Low</b></div>
+        <h3>International SEO</h3>
+        <p class="lock-loc">Homepage &lt;head&gt;</p>
+        <p class="blur" aria-hidden="true">No hreflang annotations for localized versions.</p>
+        <div class="lock-foot"><span class="lock-ico" aria-hidden="true"></span><span>Details &amp; fix locked &mdash; included in full fix pack</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 4: prepaid unlock -->
+  <section class="s unlock" id="unlock" aria-labelledby="h-unlock">
+    <div class="s-head">
+      <h2 id="h-unlock">Full fix pack &mdash; one-time, prepaid</h2>
+    </div>
+    <div class="price-row">
+      <span class="price">$6,500 USDC</span>
+      <span class="price-note">fixed price &middot; one-time &middot; no call required</span>
+    </div>
+
+    <p>The full fix pack contains, for every leak listed above: reproduction steps, evidence from the public page, and the exact Before/After patch with a short verification note. Delivered as static files after on-chain payment confirmation.</p>
+
+
+    <h3>Payment addresses <small>(send only on the network shown)</small></h3>
+    <div class="addrs">
+      <div class="addr" data-net="evm">
+        <div class="addr-label">USDC / ETH (Ethereum, Base, Arbitrum)</div>
+        <code class="addr-val" id="addr-evm" data-value="0xa22BbF67c85264e2606E133315858f9567DEfF8D">0xa22BbF67c85264e2606E133315858f9567DEfF8D</code>
+        <button type="button" class="copy" data-copy="addr-evm" aria-label="Copy USDC / ETH (Ethereum, Base, Arbitrum) address">Copy</button>
+      </div>
+      <div class="addr" data-net="sol">
+        <div class="addr-label">USDC / SOL (Solana)</div>
+        <code class="addr-val" id="addr-sol" data-value="27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR">27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR</code>
+        <button type="button" class="copy" data-copy="addr-sol" aria-label="Copy USDC / SOL (Solana) address">Copy</button>
+      </div>
+      <div class="addr" data-net="tron">
+        <div class="addr-label">USDT (TRC-20)</div>
+        <code class="addr-val" id="addr-tron" data-value="TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg">TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg</code>
+        <button type="button" class="copy" data-copy="addr-tron" aria-label="Copy USDT (TRC-20) address">Copy</button>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Send <b>$6,500 USDC</b> (or the equivalent in the asset shown) to one address above, on the matching network.</li>
+      <li>Reply to the message that linked you here with the transaction hash.</li>
+      <li>The complete fix pack is delivered after on-chain confirmation.</li>
+    </ol>
+
+    <div class="legal">
+      <p><b>Terms.</b> One-time fixed-scope delivery of static patches and audit notes based solely on publicly accessible pages. Delivered as-is upon on-chain confirmation. No ongoing maintenance, no SLA, no warranty, and no liability beyond delivery of the static fix pack.</p>
+      <p><b>Scope.</b> Public-surface observation only; no unauthorized access or private system testing.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">SurfaceFix &middot; Public-surface observation only; no unauthorized access or private system testing.</div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
